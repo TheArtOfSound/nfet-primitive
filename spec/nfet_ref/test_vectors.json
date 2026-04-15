@@ -1,0 +1,702 @@
+{
+  "spec": "BRY-NFET-AEAD-512 v0.0.1 candidate",
+  "reference_implementation": "spec/nfet_ref/ (Python)",
+  "rounds": 16,
+  "lanes": 8,
+  "block_bytes": 64,
+  "key_bytes": 32,
+  "nonce_bytes": 16,
+  "word_byte_order": "little-endian",
+  "domain_tag_hex": "5445464e2d474154",
+  "domain_enc_hex": "5445464e2d434e45",
+  "nfet_block_vectors": [
+    {
+      "label": "all_zeros_ctr_0_enc",
+      "description": "all-zero key, all-zero nonce, ctr=0, domain=d_enc",
+      "inputs": {
+        "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce_hex": "00000000000000000000000000000000",
+        "ctr": 0,
+        "domain_hex": "5445464e2d434e45"
+      },
+      "output_hex": "8c93fcf64e9559aeae9dec67cb06c8052674378ce7f01cfae2cd8258577ab63516537c20157bc843fbd229c3fe48214b322dd4ad3c6c8625a12015074c7297a7"
+    },
+    {
+      "label": "all_zeros_ctr_0_tag",
+      "description": "all-zero key, all-zero nonce, ctr=0, domain=d_tag",
+      "inputs": {
+        "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce_hex": "00000000000000000000000000000000",
+        "ctr": 0,
+        "domain_hex": "5445464e2d474154"
+      },
+      "output_hex": "77332bea0f9458581f58ad6952728caeb379b4cf3564c37f99fb4fb14266439bb4db04cc448ed7d1137d570335696a2eb16cb74e45b45b2edb33e1a7af427375"
+    },
+    {
+      "label": "all_zeros_ctr_1_enc",
+      "description": "all-zero key, all-zero nonce, ctr=1, domain=d_enc",
+      "inputs": {
+        "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce_hex": "00000000000000000000000000000000",
+        "ctr": 1,
+        "domain_hex": "5445464e2d434e45"
+      },
+      "output_hex": "f6377ca6616949ec01f3002c3ddc162f3f6a59fa1be44758540ba2daa1056391caf6e8427b3e7e577cf17b9cdb18e5b4e32fe49524812d110abe928c4c67a9c5"
+    },
+    {
+      "label": "all_ones_ctr_0_enc",
+      "description": "all-0x01 key, all-0x01 nonce, ctr=0, domain=d_enc",
+      "inputs": {
+        "key_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+        "nonce_hex": "01010101010101010101010101010101",
+        "ctr": 0,
+        "domain_hex": "5445464e2d434e45"
+      },
+      "output_hex": "ac6f96714b34a2e5c47c89e99370257d9d894d74048a3aebabf5f2f8bd3ccbb55f7732541ddc00aef7f0c3e5f6710fad07a0ba03081e2f3d40022596bfa9138c"
+    },
+    {
+      "label": "sequential_ctr_42_enc",
+      "description": "key bytes 0..31, nonce bytes 0..15, ctr=42, domain=d_enc",
+      "inputs": {
+        "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "nonce_hex": "000102030405060708090a0b0c0d0e0f",
+        "ctr": 42,
+        "domain_hex": "5445464e2d434e45"
+      },
+      "output_hex": "5aa34a55c7162b54a9f08fc2f791974070675f88e59687259759dc9fd0bcf0c51a6aaa274045deef87e02f6014adea64af4fe9f69bafb9d82c7a9affe616fed4"
+    }
+  ],
+  "key_schedule_vectors": [
+    {
+      "label": "schedule_all_zeros_ctr_0_enc",
+      "description": "Full 16-round subkey expansion for all-zero inputs",
+      "inputs": {
+        "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce_hex": "00000000000000000000000000000000",
+        "ctr": 0,
+        "domain_hex": "5445464e2d434e45"
+      },
+      "subkeys_hex": [
+        [
+          "85dd3ef2863bc2d7",
+          "c0aa230d14f578d2",
+          "e8c4a6de61ebb5d8",
+          "3a0697739f07bad9",
+          "ac9caa827231dd1d",
+          "d4c16bf7982b66b5",
+          "782dd7ae8874a1e3",
+          "4eaca4bc3c8c21a4"
+        ],
+        [
+          "72f3a25d20cf4845",
+          "e70838219fa72538",
+          "b949fb98f6ab0831",
+          "ab676abab2ddf7d4",
+          "7d441eb0c7de7ae5",
+          "2e8007a12d9fa608",
+          "1f0d81351f9d304f",
+          "9bd12c7c5094efef"
+        ],
+        [
+          "8f3227245b7361f4",
+          "9811cf19ccec266e",
+          "f7ad6c7cb4ed6abe",
+          "83915c82e5771936",
+          "06e9ae533128fbde",
+          "961c20620ac69c32",
+          "070ca44ae17a4908",
+          "db02d2ec5f1d1926"
+        ],
+        [
+          "ba75d1d2e46b7387",
+          "674158f3e73782b3",
+          "0d0e2012b6e7a348",
+          "e15e85b7467445b4",
+          "0ae58caa1b2ea267",
+          "df0bf2bdf201237e",
+          "654dfd70f39bccaf",
+          "65ea482cf48cbba4"
+        ],
+        [
+          "644ac1bbd8361119",
+          "6fe48884d6edaa86",
+          "f8a65c3c605d9c84",
+          "8d936e47e5d17584",
+          "9c976707b15feb96",
+          "7bbbb2d5a91d82a4",
+          "2beeaecd28488e52",
+          "36a7a44d84891518"
+        ],
+        [
+          "2dae4a6f8e0d2eab",
+          "0ad571c1d85c15b1",
+          "05f12fc9ea1c35b2",
+          "5daa1321f51dcef4",
+          "c1fa4b9e3e8df522",
+          "041711bcfbe90c77",
+          "82b93ebfd1e7f0d6",
+          "bcf9706504b70dbe"
+        ],
+        [
+          "b27319ff7987380e",
+          "57c5e7c79fbeb602",
+          "9ca7bcaccfcc19d5",
+          "0c736d3e029aa722",
+          "af50d316a46dfd3c",
+          "025ea9144743169a",
+          "f36b8a8a46b63535",
+          "de9bca414889e516"
+        ],
+        [
+          "6d94077288db6123",
+          "4ea0715e00b7631e",
+          "5648d4fee8341364",
+          "25679e3c16919b35",
+          "b2b2bc763bfb441d",
+          "fc618e2ab27f5c45",
+          "af07d8cee321227a",
+          "c286c0c895aafa56"
+        ],
+        [
+          "732594cca31221e7",
+          "e7cae0a7ba62fd9c",
+          "c4491f019a738441",
+          "1241c885e8ef565a",
+          "910965b6cfa11600",
+          "a12b7d015763695b",
+          "e2d20198ff7d07fa",
+          "0d0b389ca08cadea"
+        ],
+        [
+          "1e63303cad235048",
+          "9cb258c397fd0c1b",
+          "5de0e49364be2efa",
+          "1daec3b35667ae15",
+          "c4b353d56ab0aa2d",
+          "7a85df25c7e009b9",
+          "2e14bea9b0874ad3",
+          "6fecfca10542af2d"
+        ],
+        [
+          "145fd2b46d9716d0",
+          "82911db98dc80409",
+          "fb4e8f173d7d532e",
+          "cce2de62ff7c12e4",
+          "1944e2d2ff115f38",
+          "b95052d1a3127c9a",
+          "f3da246abe74aa62",
+          "074c060b30946131"
+        ],
+        [
+          "118ef114c69cc5f8",
+          "506c0d5b318d6a33",
+          "0000b637a851e14d",
+          "c224a9b923a74fe1",
+          "2245f9f8a56a3822",
+          "0661f79f65d6c1df",
+          "05b4870d8ed67764",
+          "3aae503a7b97e14e"
+        ],
+        [
+          "25db8f7e86a2c8d0",
+          "357733b1bc8b6667",
+          "ca0852bd0f9edf51",
+          "93ab0b83317ccd7d",
+          "019456a40ff9845a",
+          "ab716abeff5f80d6",
+          "f5995f62de21da6e",
+          "f7be2ca155df830f"
+        ],
+        [
+          "9a0f725df01bc077",
+          "3e0859b7bcc84ef5",
+          "6ac5c302ccc7c3c3",
+          "138f6f49b0105db1",
+          "baaf5f76bfdaf97c",
+          "5bacf45fd34da9ea",
+          "20beeef157552eb2",
+          "7fee991aa632c99b"
+        ],
+        [
+          "e4367ffc188d25c3",
+          "21584b6671bb7826",
+          "21eacc5108ef213c",
+          "ed6071dfdd5655e6",
+          "f4782fddda0a12b6",
+          "8203210c9d899eb7",
+          "be58b705f7c8a308",
+          "ccac61af9adb5654"
+        ],
+        [
+          "079829aec5d9eb3f",
+          "652b5ca03098bf9a",
+          "8ee9126001127fb6",
+          "e787542b173cedd9",
+          "aedde8f420e1efd0",
+          "3c1d6f83c7264d47",
+          "fcd7b18c41154c22",
+          "1221bcda1af29ba0"
+        ]
+      ]
+    },
+    {
+      "label": "schedule_seq_ctr_42_enc",
+      "description": "Full 16-round subkey expansion for sequential key/nonce",
+      "inputs": {
+        "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "nonce_hex": "000102030405060708090a0b0c0d0e0f",
+        "ctr": 42,
+        "domain_hex": "5445464e2d434e45"
+      },
+      "subkeys_hex": [
+        [
+          "f5bb4830480c6634",
+          "6f26ca0e08398d1a",
+          "02a13fbf8823db63",
+          "64d9b9e8175f83df",
+          "b24e4462d930c3d8",
+          "9c6a9dc759df0547",
+          "f6b0673072eae033",
+          "b840524f07c5acbb"
+        ],
+        [
+          "fb5af71f09f368dc",
+          "8af589d424c8c2f4",
+          "b34cb90e9967888e",
+          "60f7c4a8bd93a7c4",
+          "d530ae7c12e1aa03",
+          "fb65c16658ae8e1d",
+          "4db10d51c567273a",
+          "31233babf1c860e2"
+        ],
+        [
+          "e4637f6e18387356",
+          "89c56dd53283ce00",
+          "3c99f0a99d1f001d",
+          "7082c5066d73e37b",
+          "a1815d3274878401",
+          "8cba8fed8ca03f21",
+          "3e57c3b4e4b7bd8b",
+          "2646818d7a4536a1"
+        ],
+        [
+          "2e3265378fd6dd76",
+          "4186ad3517eb9922",
+          "59832db1b8f2a4a1",
+          "2b5629f3f425fa7f",
+          "fedf18f2a8113378",
+          "8da89cdcc4610b02",
+          "dcf0bd3af21f2445",
+          "af6ad6b89576b39b"
+        ],
+        [
+          "c88ad5a9a22c18f1",
+          "5ef1ae85ce479bc8",
+          "5606b14e021f45b2",
+          "3fb186fec7937bd9",
+          "967eaeda3fe8787c",
+          "ddfb15c1629299cd",
+          "ded8d11d05a800c8",
+          "f15d3e8ac65abb71"
+        ],
+        [
+          "ae9082cc7cc5d4c6",
+          "906083b1fe1e7ff2",
+          "8baeb41a59fe1863",
+          "04816ad8ca5836de",
+          "14ce3e6af0864aec",
+          "3c7ab90207e93ea0",
+          "8351c003cb302c38",
+          "1bae154bba37b100"
+        ],
+        [
+          "8b0a606d4c4aade9",
+          "5b83c963d9e1b344",
+          "a0e89fb0bf643dbf",
+          "ddae6ff6ada7b673",
+          "3870f70183668823",
+          "9bd52b74b974e017",
+          "0ce79a7faa037bd6",
+          "6f0c36f573c18e77"
+        ],
+        [
+          "6ac9bcfd738502cc",
+          "35a07a2f661b3de4",
+          "5a256d041f8f1ac4",
+          "cbeb6ef6d136fb09",
+          "58f2b8c6284ccdb0",
+          "7ad449846e8aad7b",
+          "4ab057d1380b0982",
+          "ab09496d1db53d9f"
+        ],
+        [
+          "3ff3dc5b38fbb594",
+          "a1a4bad0b69c05f6",
+          "2e2c271861b3017a",
+          "eca2afa2125b7c91",
+          "926b365e13f3e278",
+          "1a7b694ed3a068d5",
+          "d014829dbb8d788f",
+          "104eea5c5541be47"
+        ],
+        [
+          "f4d0f4c9a31aa0e2",
+          "5f8f188990359062",
+          "fff7f2e192e6ba26",
+          "8ab00708550a7290",
+          "65ea068ac58ecc02",
+          "57f1b5cd9b5f3696",
+          "384cb86d146892b7",
+          "c2e6c053d3c18ad2"
+        ],
+        [
+          "d1578194f1b41649",
+          "c337f07b0b777ef1",
+          "2b1c51b10b10ab94",
+          "405cc1e24237ad3e",
+          "84f8870499682064",
+          "b3ef6f1f10eb3b70",
+          "4286359bf462fd6f",
+          "78d16a75ba303dc3"
+        ],
+        [
+          "dd91dfb23b08eb1e",
+          "949702ff6ee43da2",
+          "abe127dae3201879",
+          "c58224fd80fa7054",
+          "12d04aa8b9723a66",
+          "68b9a82dcc8f868c",
+          "e8f124469f0eacb5",
+          "c70795b82a52e470"
+        ],
+        [
+          "1d65679fb832f322",
+          "d1ae49e133d77952",
+          "5b9f023222b1924e",
+          "b8f18fb4f361e81b",
+          "0158d21784f8cc8b",
+          "c15156f0e7f991b4",
+          "9ca6e408c6f6acbe",
+          "f0f930d7c5318740"
+        ],
+        [
+          "32aa908bb68257fa",
+          "3188224637420fea",
+          "7ace85357daa359c",
+          "bbfab379e2e0d8b9",
+          "b85db13e8f9733ef",
+          "f89528d593f32786",
+          "7a78057804d57878",
+          "5f37e39bb01a1f16"
+        ],
+        [
+          "3362a4ab07f5565b",
+          "a331012d1eb35b98",
+          "8c0dd83e5f920aab",
+          "8830decd3d60ab02",
+          "3867b75369a0d321",
+          "2a0bc3c28986d04d",
+          "efa57f094e22a3fa",
+          "39c3bba57ea10ccd"
+        ],
+        [
+          "15e856fe8e66f327",
+          "e2ef1ec01f068c13",
+          "f3dc63e54e069641",
+          "053b8cdf10d3a552",
+          "9bbacd06c5f08f79",
+          "1320d211bd543f2d",
+          "e654c881791fc553",
+          "e3d171da98497e65"
+        ]
+      ]
+    }
+  ],
+  "bry_core_vectors": [
+    {
+      "label": "bry_core_empty",
+      "description": "Empty input produces empty token list",
+      "input_utf8_hex": "",
+      "input_str": "",
+      "tokens": [],
+      "serialized_hex": ""
+    },
+    {
+      "label": "bry_core_my_name_is_bryan",
+      "description": "Spec's worked example for Bry-Core",
+      "input_utf8_hex": "4d59204e414d4520495320425259414e2e",
+      "input_str": "MY NAME IS BRYAN.",
+      "tokens": [
+        [
+          77,
+          2
+        ],
+        [
+          242,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          58,
+          5
+        ],
+        [
+          207,
+          11
+        ],
+        [
+          160,
+          10
+        ],
+        [
+          225,
+          14
+        ],
+        [
+          48,
+          0
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          64,
+          6
+        ],
+        [
+          244,
+          11
+        ],
+        [
+          173,
+          5
+        ],
+        [
+          57,
+          4
+        ],
+        [
+          154,
+          3
+        ],
+        [
+          245,
+          0
+        ],
+        [
+          136,
+          6
+        ],
+        [
+          216,
+          9
+        ]
+      ],
+      "serialized_hex": "4d02f20205053a05cf0ba00ae10e30000b0f4006f40bad0539049a03f5008806d809"
+    },
+    {
+      "label": "bry_core_hello_world",
+      "description": "Simple lowercase/punctuation mix",
+      "input_utf8_hex": "68656c6c6f2c20776f726c6421",
+      "input_str": "hello, world!",
+      "tokens": [
+        [
+          104,
+          2
+        ],
+        [
+          107,
+          4
+        ],
+        [
+          25,
+          5
+        ],
+        [
+          187,
+          9
+        ],
+        [
+          30,
+          5
+        ],
+        [
+          138,
+          3
+        ],
+        [
+          204,
+          12
+        ],
+        [
+          86,
+          15
+        ],
+        [
+          39,
+          0
+        ],
+        [
+          224,
+          14
+        ],
+        [
+          92,
+          4
+        ],
+        [
+          192,
+          15
+        ],
+        [
+          145,
+          9
+        ]
+      ],
+      "serialized_hex": "68026b041905bb091e058a03cc0c560f2700e00e5c04c00f9109"
+    },
+    {
+      "label": "bry_core_utf8_cafe",
+      "description": "UTF-8 multi-byte character",
+      "input_utf8_hex": "636166c3a9",
+      "input_str": "caf\u00e9",
+      "tokens": [
+        [
+          99,
+          2
+        ],
+        [
+          244,
+          7
+        ],
+        [
+          255,
+          11
+        ],
+        [
+          206,
+          13
+        ],
+        [
+          247,
+          7
+        ]
+      ],
+      "serialized_hex": "6302f407ff0bce0df707"
+    }
+  ],
+  "aead_vectors": [
+    {
+      "label": "aead_empty",
+      "description": "Empty plaintext, empty AAD, zero key+nonce",
+      "inputs": {
+        "plaintext_utf8_hex": "",
+        "plaintext_str": "",
+        "aad_hex": "",
+        "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce_hex": "00000000000000000000000000000000"
+      },
+      "outputs": {
+        "ciphertext_hex": "0c93fcf64e9559aeae9dec67cb06c8052674378ce7f01cfae2cd8258577ab63516537c20157bc843fbd229c3fe48214b322dd4ad3c6c8625a12015074c7297a7",
+        "tag_hex": "2c1dbd6056ec467e33186d8538b960d1",
+        "ciphertext_len": 64
+      }
+    },
+    {
+      "label": "aead_hello_world",
+      "description": "'hello world' with zero key+nonce",
+      "inputs": {
+        "plaintext_utf8_hex": "68656c6c6f20776f726c64",
+        "plaintext_str": "hello world",
+        "aad_hex": "",
+        "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce_hex": "00000000000000000000000000000000"
+      },
+      "outputs": {
+        "ciphertext_hex": "e49197f25790e2a7b0989265700ce004317f3e8df8f49cfae2cd8258577ab63516537c20157bc843fbd229c3fe48214b322dd4ad3c6c8625a12015074c7297a7",
+        "tag_hex": "57ecc0f74532c275bcea218b300c5f48",
+        "ciphertext_len": 64
+      }
+    },
+    {
+      "label": "aead_with_aad",
+      "description": "Plaintext + AAD with sequential K/N",
+      "inputs": {
+        "plaintext_utf8_hex": "736563726574206d657373616765",
+        "plaintext_str": "secret message",
+        "aad_hex": "6173736f6369617465642064617461",
+        "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "nonce_hex": "000102030405060708090a0b0c0d0e0f"
+      },
+      "outputs": {
+        "ciphertext_hex": "d3e2045807c7699716ac04fcf18011b7f94ca99459daee3282185c87ac1cfc43e3dd6fbe939a53c738ad090ba7a6f2e94a8d61d29b017e05b09ddde633865cde",
+        "tag_hex": "cd76e3470d94b83454c2879365d63f81",
+        "ciphertext_len": 64
+      }
+    },
+    {
+      "label": "aead_my_name_is_bryan",
+      "description": "Spec's Bry example string, zero key, sequential nonce",
+      "inputs": {
+        "plaintext_utf8_hex": "4d59204e414d4520495320425259414e2e",
+        "plaintext_str": "MY NAME IS BRYAN.",
+        "aad_hex": "",
+        "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce_hex": "000102030405060708090a0b0c0d0e0f"
+      },
+      "outputs": {
+        "ciphertext_hex": "3948042e34884aa53ab795cbaee050b7ed800bf27e6a63ae3f3b1d1e437943597fbbe8779c0669984906c37d93b19a9cf2ee9506fa0ba514fa40ec4c34c49a77",
+        "tag_hex": "4121851add3676848410abf0acbb9de4",
+        "ciphertext_len": 64
+      }
+    },
+    {
+      "label": "aead_utf8_cafe",
+      "description": "UTF-8 multi-byte plaintext",
+      "inputs": {
+        "plaintext_utf8_hex": "636166c3a9",
+        "plaintext_str": "caf\u00e9",
+        "aad_hex": "",
+        "key_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+        "nonce_hex": "01010101010101010101010101010101"
+      },
+      "outputs": {
+        "ciphertext_hex": "cf6d6276b43f6ce8337b09e99370257d9d894d74048a3aebabf5f2f8bd3ccbb55f7732541ddc00aef7f0c3e5f6710fad07a0ba03081e2f3d40022596bfa9138c",
+        "tag_hex": "234f84f0916ef72d5d5dae25eb837d89",
+        "ciphertext_len": 64
+      }
+    },
+    {
+      "label": "aead_long_plaintext",
+      "description": "500-character plaintext (forces multi-block keystream)",
+      "inputs": {
+        "plaintext_utf8_hex": "4141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141",
+        "plaintext_str": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "aad_hex": "616164",
+        "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "nonce_hex": "000102030405060708090a0b0c0d0e0f"
+      },
+      "outputs": {
+        "ciphertext_hex": "e1e11e5ee4cac99a99add4fdde86aab12a4ebf9351d1b33c78159a89e31e044e90dd63b5c49493cef3a19d0cb8acfaec9985fdd1fc07ae04eb99f9e97c84b4d3c72f02116fe58ca438fb14e7aaa32e7fb0a097b05f3aa5d612c3394da77fda92d870ebd55b59fb213211dfcd0a1a5645b58fd5fe740ab03a72deb5f9d31fb5bffdf787a12db61f774b2952d87b2c7c460f4c2127d5e5ac174f9cf65b4954f80205c6a673b3e3b9dd25a8a42e22b558a147009365aa87b1fbc667a34cb4ff0a3672714fe44e22d1407a67ef9a2defd9692ddd7ef78d8e8cf84fe93da27eca03479ecb024772eecba386119ebc2a1f1326672ab0e4e52a577a49e31b1aa0c5c82e5d19086fba44289cc7593aaa4c1e7bdd910bbe308852494e32c6f9847fdc47e225b2c7bf43a9e26eb39595ce20010a96af3d7a0900ca7d4cd8d0db30cfe50324a98e434511400a7f52aae4942dc69585c4f3745185be209ea827913b80d9d8ad828d436832a6b22b76f07e31b4fda28fb730a7f2dc8543b4a967b2b7a4e9698832799e81c5f193c8bc2c2a83039d3ffede8fc418e47d86e54e604d4010817bf562a00d212cc26be06521a171b42f76b9f51bb4ea25ee9b6aa578242776854fa6e9296cb26596e86b9a018682515e5b4124f81338b16d3d953119e0f576297fbaeac575b4f027a32eb3b854587226ccb44984c9ce107b1d2c3fa3069389e0707576daee7270bc5c2a47a94277693516cd0d300f0432a4036483083303ec128662f83c04b15b52b9b03b7dfd3330b2ce7c30daebe864de5421051e0fc335fbf1e105a42be81b3846178d8d00dba2c63072c22f9493a2a0d1b4cf564700687845e537bc781ce3bc3615c4ddb98673643e170362418568cf58a680e0bdcfa4ddc7060fafb38cc8cb8abee9ae8a6111750bb581a008cca38629775c1492bc3e6821629a54e35864b2bba159558ce1716971b2c5f4f06485fd77bce0b0a0d700b9cf4e9f9c7e3026ee9ec722a477345f48597d6969104b47c5f1a01798cbaf8d0f92f0d61a28fe9a72fe8e423fcfefffb5edbf26afd6ecf92cbbc0d391de3502358e9284196ade6fbc37e1857ad87e707b0371433b17a8e96c4b8efd38c8fd288c0b48a04673825179008a68068f5dd4484121aff0db27976cf0ed875d7ddef56ccfee81e382d5ba0a477e5da8f1de1c931b331d433cab70b38b861a398724d1ab0fa1072e0750c43622da2f577282ba863e74bf0b824984aac14f6ec515166586a6aa2c3fe1ecad65abf86cceb2ce57c829e78c79a04880a752fb12aa3bd7a7fa3046fb31841af7c9e53dfa366f88887dc4a19c467f95dd0c79fe710472565bb7bca7b94e11f175da54820ccfc1044749f54e42c461feb0f499e896e76827598d833e3f735fc72204d6fea72feed9acbb63fd38fcfcea9425844a58d05bf26f4ee77d",
+        "tag_hex": "a028024d64208e4f82696d7a897018ba",
+        "ciphertext_len": 1024
+      }
+    }
+  ],
+  "poly1305_rfc_vector": {
+    "label": "poly1305_rfc8439_section_2_5_2",
+    "description": "RFC 8439 Section 2.5.2 Poly1305 test vector",
+    "inputs": {
+      "key_hex": "85d6be7857556d337f4452fe42d506a80103808afb0db2fd4abff6af4149f51b",
+      "msg_hex": "43727970746f6772617068696320466f72756d2052657365617263682047726f7570",
+      "msg_str": "Cryptographic Forum Research Group"
+    },
+    "expected_tag_hex": "a8061dc1305136c6c22b8baf0c0127a9",
+    "computed_tag_hex": "a8061dc1305136c6c22b8baf0c0127a9",
+    "agrees_with_rfc": true
+  }
+}

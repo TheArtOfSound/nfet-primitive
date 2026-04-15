@@ -1,0 +1,30 @@
+nfet-primitive
+Copyright 2026 Qira LLC
+Author: Bryan Leonard <bryanleonard@imagineqira.com>
+
+This product is the research artifact of Qira LLC.
+
+This research artifact includes a candidate cryptographic primitive
+(NFET-SC-512) and AEAD construction (BRY-NFET-AEAD-512). The primitive
+is UNREVIEWED and is published for external evaluation purposes only.
+
+No part of this repository is deployed in any Qira LLC product. The
+BRY-NFET-SX product (https://secure.imagineqira.com/) continues to
+use ChaCha20-Poly1305 for actual secrecy. See NFET_INTEGRATION_DECISION.md
+for the reasoning.
+
+Third-party notices:
+
+- Poly1305 reference (spec/nfet_ref/poly1305.py) is a clean-room
+  implementation of RFC 8439 Section 2.5. Poly1305 was designed by
+  Daniel J. Bernstein.
+
+- Public constants C_0..C_7 in spec/nfet_ref/constants.py are the
+  fractional digits of pi (the Blowfish P-array values), in the public
+  domain.
+
+- The SplitMix64 round-constant generator is Sebastiano Vigna's
+  SplitMix64 (public domain).
+
+- The Apache License 2.0 text is reproduced in full in the LICENSE
+  file at the root of this repository.
